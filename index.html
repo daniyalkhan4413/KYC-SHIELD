@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KYC Shield — Screen Replay Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <div class="pill"><svg class="i"><use href="#i-lock"/></svg>Runs in your browser — images never leave your device</div>
+    <h1>Stop <span class="grad">screen replay</span> fraud before it passes KYC</h1>
+    <p>Fraudsters hold someone else's photo or video up to a camera. KYC Shield tells you in milliseconds whether an image was captured live or re-captured from a screen.</p>
+    <div class="btns"><a class="btn" id="heroPrimary" href="signup.html"><svg class="i"><use href="#i-scan"/></svg><span>Get started</span></a><a class="btn ghost" id="heroSecondary" href="login.html">Sign in</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 520 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Phone scanning an ID photo with a verified shield">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4da3ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4da3ff" stop-opacity="0"/><stop offset=".5" stop-color="#4da3ff" stop-opacity=".55"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#4da3ff" stop-opacity=".35"/><stop offset="1" stop-color="#4da3ff" stop-opacity="0"/></radialGradient>
+      <clipPath id="scr"><rect x="170" y="70" width="200" height="300" rx="22"/></clipPath>
+    </defs>
+    <circle cx="260" cy="220" r="210" fill="url(#glow)"/>
+    <g transform="rotate(-9 140 300)"><rect x="40" y="250" width="200" height="124" rx="14" fill="#101823" stroke="#2a3b50"/>
+      <circle cx="92" cy="305" r="24" fill="#1c2a3a"/><circle cx="92" cy="298" r="9" fill="#4a6078"/><path d="M76 322a16 14 0 0132 0z" fill="#4a6078"/>
+      <rect x="132" y="282" width="86" height="8" rx="4" fill="#2a3b50"/><rect x="132" y="302" width="64" height="8" rx="4" fill="#1f2d3d"/><rect x="132" y="322" width="76" height="8" rx="4" fill="#1f2d3d"/><rect x="60" y="346" width="150" height="8" rx="4" fill="#1a2634"/></g>
+    <rect x="170" y="70" width="200" height="300" rx="22" fill="#0a1119" stroke="#32475f" stroke-width="3"/>
+    <g clip-path="url(#scr)">
+      <rect x="170" y="70" width="200" height="300" fill="#0b1520"/>
+      <circle cx="270" cy="190" r="48" fill="#17263a"/><circle cx="270" cy="178" r="20" fill="#3b5671"/><path d="M232 232a38 30 0 0176 0z" fill="#3b5671"/>
+      <rect x="170" y="150" width="200" height="90" fill="url(#g2)"><animate attributeName="y" values="80;290;80" dur="3.2s" repeatCount="indefinite"/></rect>
+    </g>
+    <g stroke="url(#g1)" stroke-width="5" fill="none" stroke-linecap="round"><path d="M200 130v-18a12 12 0 0112-12h18"/><path d="M340 130v-18a12 12 0 00-12-12h-18"/><path d="M200 290v18a12 12 0 0012 12h18"/><path d="M340 290v18a12 12 0 01-12 12h-18"/></g>
+    <rect x="236" y="76" width="68" height="8" rx="4" fill="#1c2a3a"/>
+    <g transform="translate(335 290)"><path d="M60 0l56 20v44c0 32-22 58-56 66C26 122 4 96 4 64V20z" fill="url(#g1)"/><path d="M36 66l18 18 32-36" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g fill="#4da3ff" opacity=".7"><circle cx="70" cy="110" r="4"/><circle cx="470" cy="150" r="3"/><circle cx="440" cy="60" r="5"/><circle cx="90" cy="200" r="3"/></g>
+  </svg>
+  <div class="stats" style="grid-column:1/-1">
+    <div><b>~150 ms</b><span>per image, on-device</span></div>
+    <div><b>224×224</b><span>model input</span></div>
+    <div><b>16 MB</b><span>ONNX model</span></div>
+    <div><b>0 bytes</b><span>uploaded to a server</span></div>
+  </div>
+</div></header>
+
+<section id="compare"><div class="wrap">
+  <div class="eyebrow">The attack</div>
+  <h2>Live capture vs. screen replay</h2>
+  <p class="lead">A replay attack photographs a screen showing someone else's face. The re-capture leaves subtle traces a trained network can spot.</p>
+  <div class="cmp">
+    <div class="card ok">
+      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-label="Live capture illustration">
+        <rect width="400" height="240" fill="#0a1522"/>
+        <circle cx="200" cy="108" r="40" fill="#2f4a63"/><path d="M118 215a82 66 0 01164 0z" fill="#2f4a63"/>
+        <g stroke="#2ecc8f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M110 70V50a10 10 0 0110-10h20"/><path d="M290 70V50a10 10 0 00-10-10h-20"/><path d="M110 170v20a10 10 0 0010 10h20"/><path d="M290 170v20a10 10 0 01-10 10h-20"/></g>
+        <circle cx="338" cy="48" r="22" fill="#2ecc8f"/><path d="M328 48l7 7 13-14" stroke="#04111f" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="cap"><h3><svg class="i"><use href="#i-check"/></svg>Live capture</h3><p>Real depth, natural lighting and texture, a single optical path from the person to the lens.</p></div>
+    </div>
+    <div class="card bad">
+      <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" aria-label="Screen replay illustration">
+        <defs><pattern id="moire" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="6" height="2" fill="#ff5d6c" opacity=".28"/></pattern>
+        <clipPath id="sc2"><rect x="120" y="28" width="160" height="184" rx="14"/></clipPath></defs>
+        <rect width="400" height="240" fill="#1a0f16"/>
+        <rect x="112" y="20" width="176" height="200" rx="20" fill="#0a0d12" stroke="#4a3340" stroke-width="3"/>
+        <g clip-path="url(#sc2)"><rect x="120" y="28" width="160" height="184" fill="#2a1a26"/>
+          <circle cx="200" cy="100" r="30" fill="#6b4a5c"/><path d="M142 200a58 50 0 01116 0z" fill="#6b4a5c"/>
+          <rect x="120" y="28" width="160" height="184" fill="url(#moire)"/></g>
+        <g stroke="#ff5d6c" stroke-width="5" fill="none" stroke-linecap="round"><path d="M90 64V44a10 10 0 0110-10h14"/><path d="M310 64V44a10 10 0 00-10-10h-14"/><path d="M90 176v20a10 10 0 0010 10h14"/><path d="M310 176v20a10 10 0 01-10 10h-14"/></g>
+        <circle cx="344" cy="48" r="22" fill="#ff5d6c"/><path d="M335 39l18 18M353 39l-18 18" stroke="#1a0f16" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="cap"><h3><svg class="i"><use href="#i-x"/></svg>Screen replay</h3><p>Moiré patterns, visible pixel grids, color shifts and flat depth from re-photographing a display.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="how" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Three steps, no server</h2>
+  <p class="lead">Everything happens inside your browser tab.</p>
+  <div class="grid3">
+    <div class="card step"><span class="num">01</span><div class="ic"><svg class="i"><use href="#i-upload"/></svg></div><h3>Provide an image</h3><p>Upload or drop the selfie or ID photo you want to check.</p></div>
+    <div class="card step"><span class="num">02</span><div class="ic p"><svg class="i"><use href="#i-cpu"/></svg></div><h3>Model inference</h3><p>The image is resized to 224×224, normalized and run through the network with ONNX Runtime on WebAssembly.</p></div>
+    <div class="card step"><span class="num">03</span><div class="ic g"><svg class="i"><use href="#i-shield"/></svg></div><h3>Live or replay</h3><p>Two scores become probabilities. If replay crosses your threshold, the image is flagged.</p></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">Features</div>
+  <h2>Built for compliance teams</h2>
+  <p class="lead">Fast, private and easy to tune.</p>
+  <div class="grid3">
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-zap"/></svg></div><h3>Instant results</h3><p>Around 150 ms per image with no network round trip.</p></div>
+    <div class="card"><div class="ic g"><svg class="i"><use href="#i-lock"/></svg></div><h3>Private by design</h3><p>Images are processed locally and never uploaded anywhere.</p></div>
+    <div class="card"><div class="ic p"><svg class="i"><use href="#i-cpu"/></svg></div><h3>No GPU needed</h3><p>A compact CNN running on WebAssembly works on any modern device.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-eye"/></svg></div><h3>Transparent scores</h3><p>See both probabilities, the raw logits and the exact 224×224 model input.</p></div>
+    <div class="card"><div class="ic g"><svg class="i"><use href="#i-layers"/></svg></div><h3>Tunable threshold</h3><p>Trade off false accepts and false rejects to match your risk appetite.</p></div>
+    <div class="card"><div class="ic p"><svg class="i"><use href="#i-key"/></svg></div><h3>Secure accounts</h3><p>Sign up to unlock the detector. Each account keeps its own private scan history.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="eyebrow">Use cases</div>
+  <h2>Where it fits</h2><br>
+  <div class="grid4">
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-bank"/></svg></div><h3>Banking</h3><p>Remote account opening and onboarding.</p></div>
+    <div class="card"><div class="ic g"><svg class="i"><use href="#i-wallet"/></svg></div><h3>Fintech &amp; crypto</h3><p>Wallet and exchange identity checks.</p></div>
+    <div class="card"><div class="ic p"><svg class="i"><use href="#i-file"/></svg></div><h3>Insurance</h3><p>Claims and policy holder verification.</p></div>
+    <div class="card"><div class="ic"><svg class="i"><use href="#i-users"/></svg></div><h3>Gig platforms</h3><p>Driver and worker onboarding.</p></div>
+  </div>
+</div></section>
+
+
+<section id="faq"><div class="wrap faq">
+  <div class="eyebrow">FAQ</div>
+  <h2>Questions</h2><br>
+  <details><summary>Is my image uploaded anywhere?</summary><p>No. The model is downloaded to your browser and all processing happens locally. Only a small record (time, file name, verdict, score) is kept with your account, never the image.</p></details>
+  <details><summary>How does sign-in work?</summary><p>Create an account with your email and password. Accounts are handled by Supabase Auth, and your scan history is stored privately in your account.</p></details>
+  <details><summary>The labels look inverted — what do I do?</summary><p>Open Advanced settings and switch the class order. The model file doesn't record which output means “live”, so it is a setting.</p></details>
+  <details><summary>Can I rely on this as my only fraud check?</summary><p>No. Treat it as one signal in a layered KYC process alongside liveness checks, document verification and manual review. Accuracy depends on how the model was trained and on image quality and resizing.</p></details>
+</div></section>
+
+<div class="cta">
+  <h2>Ready to catch replay attacks?</h2><p>Try the detector on your own images in seconds.</p>
+  <a class="btn" id="ctaBtn" href="signup.html"><svg class="i"><use href="#i-scan"/></svg><span>Create your account</span></a>
+</div>
+
+
+</main>
+<script src="js/config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/common.js"></script>
+<script>
+initPage({}).then(function(u){
+  if(!u) return;
+  var p = document.getElementById('heroPrimary'); p.href = 'detector.html'; p.querySelector('span').textContent = 'Open the detector';
+  var s = document.getElementById('heroSecondary'); s.href = '#how'; s.textContent = 'How it works';
+  var c = document.getElementById('ctaBtn'); c.href = 'detector.html'; c.querySelector('span').textContent = 'Open the detector';
+});
+</script>
+</body>
+</html>
